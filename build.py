@@ -21,6 +21,9 @@ Story file format: front matter between --- lines, then the body.
     ::band [img | alt [| credit]]   the next section is a full-width sage band (image on the left if given)
     ::wide img | alt [| credit]   a full-column image between sections
     ::text               ends a band or pair section; the paragraphs after it are a plain section
+    ::right img | alt [| credit]  the next section's text wraps around a photo on its right
+    ::left img | alt [| credit]   the same, photo on the left
+    ::notes              the next section is small print under a rule (sources, footnotes); its URLs become links
 Paragraphs right after a directive need no `## Heading`: they make an untitled section.
 A single line break inside a paragraph stays a line break.
 The first paragraph (or the `dek`, if there is one) is the lede, under the hero image.
@@ -32,7 +35,9 @@ Front matter (one `key: value` per line):
     byline        optional: "By ..." under the title
     card_alt      optional: the tab card image's alt text (default hero_alt)
     card_words    optional: how many words the tab card's excerpt runs to (default 110)
-    layout        optional: `profile` makes a profile page (needs only slug, title, hero, hero_alt; italic lede)
+    layout        optional: `profile` makes a profile page (needs only slug, title, hero, hero_alt; italic lede);
+                  `longform` is a story with an italic dek, the byline under it, and headings as written (not
+                  title-cased); from "This Side of Austin - Hippies to High Tech - Blog Interior.psd" (2026-11-30)
     photo         required unless `hero` is set: the story's lead photo; `photo_credit` is its caption
     hero          optional: a lead image with no credit (overrides photo as the page's hero)
     dek           optional: the lede, instead of the first paragraph
@@ -210,6 +215,19 @@ def is_profile(s):
     return s.get("layout") == "profile"
 
 
+def is_longform(s):
+    return s.get("layout") == "longform"
+
+
+def linkify(text):
+    """Escape a paragraph and turn its URLs into links (for ::notes)."""
+    out = []
+    for line in text.split("\n"):
+        parts = re.split(r"(https?://\S+)", line)
+        out.append("".join(f'<a href="{attr(p)}">{esc(p)}</a>' if k % 2 else esc(p) for k, p in enumerate(parts)))
+    return "<br>\n".join(out)
+
+
 def out_dir(s):
     return s["slug"] if is_profile(s) else f"stories/{s['slug']}"
 
@@ -284,11 +302,11 @@ def page(title, desc, prefix, body_class, body):
 
 
 # ---------------------------------------------------------------- story page
-def render_blocks(blocks, prefix):
+def render_blocks(blocks, prefix, links=False):
     out = []
     for b in blocks:
         if b[0] == "p":
-            out.append(f"<p>{para(b[1])}</p>")
+            out.append(f"<p>{linkify(b[1]) if links else para(b[1])}</p>")
         elif b[0] == "ul":
             out.append("<ul>" + "".join(f"<li>{esc(i)}</li>" for i in b[1]) + "</ul>")
         elif b[0] == "img":
@@ -297,9 +315,9 @@ def render_blocks(blocks, prefix):
     return "\n".join(out)
 
 
-def section_html(title, blocks, prefix, cls="sec"):
+def section_html(title, blocks, prefix, cls="sec", lead="", links=False):
     h = f"<h2>{esc(title)}</h2>\n" if title else ""
-    return f'<section class="{cls} reveal">{h}{render_blocks(blocks, prefix)}\n</section>'
+    return f'<section class="{cls} reveal">{lead}{h}{render_blocks(blocks, prefix, links)}\n</section>'
 
 
 def figure(src, alt, credit, prefix, cls):
@@ -366,6 +384,18 @@ def story_body(s, prefix):
                              + section_html(sec["title"], sec["blocks"], prefix, "sec sec--box") + "</div></div>")
             k += 1
             continue
+        if d and d[1] in ("left", "right"):
+            a = d[2] + ["", ""]
+            fig = figure(a[0], a[1], a[2], prefix, f"side-fig side-fig--{d[1]}").replace(" reveal", "", 1)
+            parts.append('<div class="col">' + section_html(sec["title"], sec["blocks"], prefix, "sec sec--wrap", fig)
+                         + "</div>")
+            k += 1
+            continue
+        if d and d[1] == "notes":
+            parts.append('<hr class="col rule rule--notes">\n<div class="col">'
+                         + section_html(sec["title"], sec["blocks"], prefix, "sec sec--notes", links=True) + "</div>")
+            k += 1
+            continue
         parts.append('<div class="col">' + section_html(sec["title"], sec["blocks"], prefix) + "</div>")
         k += 1
 
@@ -375,16 +405,24 @@ def story_body(s, prefix):
     intro_html = "\n".join(f"<p>{para(p)}</p>" for p in intro)
     byline = f'\n  <p class="byline">By {esc(s["byline"])}</p>' if s.get("byline") else ""
     profile = is_profile(s)
+    title_html = esc(s["title"])
+    if is_longform(s):  # the PSD never splits a hyphenated word across title lines ("High-Tech")
+        title_html = re.sub(r"(\w+(?:-\w+)+)", r'<span class="nowrap">\1</span>', title_html)
+    lede_html =f'<p class="lede{" lede--dek" if profile else ""} reveal">{para(lede)}</p>'
+    if is_longform(s):  # italic dek with the byline under it, as in the Hippies to High Tech PSD
+        lede_html = (f'<div class="lede lede--dek reveal"><p>{para(lede)}</p>'
+                     + (f'<p class="byline">By {esc(s["byline"])}</p>' if s.get("byline") else "") + "</div>")
+        byline = ""
     back = "" if profile else f'\n  <p class="col back"><a href="{prefix}index.html#categories">← More from {SITE}</a></p>'
     return f"""
 <header class="story-head">
   <a class="story-logo" href="{prefix}index.html" aria-label="{SITE}, home"><img src="{prefix}img/logo-gray.svg" alt="{SITE}" width="224" height="76"></a>
   <p class="label">{esc(s['category'])}</p>
-  <h1>{esc(s['title'])}</h1>{byline}
+  <h1>{title_html}</h1>{byline}
 </header>
 <main class="story">
   <figure class="story-hero"><img src="{prefix}img/{hero_src}" alt="{attr(hero_alt)}" width="1643" height="831" fetchpriority="high">{f'<figcaption>Photo: {esc(hero_credit)}</figcaption>' if hero_credit else ''}</figure>
-  <div class="col"><p class="lede{' lede--dek' if profile else ''} reveal">{para(lede)}</p></div>
+  <div class="col">{lede_html}</div>
   <hr class="col rule">
   <div class="col intro reveal">
 {intro_html}
@@ -464,7 +502,7 @@ def home(stories, events):
 # ---------------------------------------------------------------- validation
 REQUIRED = ["slug", "category", "kicker", "title", "card_title", "card_image", "hero_alt"]
 REQUIRED_PROFILE = ["slug", "title", "hero", "hero_alt"]
-DIRECTIVES = {"pair", "band", "wide", "text"}
+DIRECTIVES = {"pair", "band", "wide", "text", "left", "right", "notes"}
 
 
 def check():
@@ -520,10 +558,11 @@ def check():
                 need_img(f"{f} inline image", b[1])
             elif b[0] == "dir":
                 if b[1] not in DIRECTIVES:
-                    errors.append(f"{f}: unknown directive ::{b[1]} (use ::pair, ::band, ::wide or ::text)")
-                elif b[1] == "wide" and not b[2]:
-                    errors.append(f"{f}: ::wide needs `img | alt [| credit]`")
-                elif b[1] in ("band", "wide") and b[2]:
+                    errors.append(f"{f}: unknown directive ::{b[1]} (use ::pair, ::band, ::wide, ::left, ::right, "
+                                  "::notes or ::text)")
+                elif b[1] in ("wide", "left", "right") and not b[2]:
+                    errors.append(f"{f}: ::{b[1]} needs `img | alt [| credit]`")
+                elif b[1] in ("band", "wide", "left", "right") and b[2]:
                     need_img(f"{f} ::{b[1]}", b[2][0])
         for line in s.get("events", []):
             try:
@@ -578,7 +617,7 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         prefix = "../" * len(Path(out_dir(s)).parts)
         lede, _ = lede_and_intro(s)
-        cls = "is-story is-profile" if is_profile(s) else "is-story"
+        cls = "is-story is-profile" if is_profile(s) else "is-story is-longform" if is_longform(s) else "is-story"
         out.write_text(page(f"{s['title']} | {SITE}", flat(lede), prefix, cls, story_body(s, prefix)))
         print("wrote", out.relative_to(ROOT))
     # a story whose .md was deleted loses its page (only folders holding nothing but a generated index.html)

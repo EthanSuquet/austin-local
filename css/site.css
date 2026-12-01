@@ -303,6 +303,28 @@ figcaption { margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--s
 .band--img .band-text { grid-column: 3; align-self: center; max-width: 573px; padding: 48px 0; margin-right: 24px; }
 .band--text { padding: 96px 0; }
 .band--text .sec { margin-left: 53.6%; max-width: 522px; }   /* lines up with the pair's right column */
+
+/* layout: longform ("This Side of Austin - Hippies to High Tech - Blog Interior.psd", 2026-11-30) */
+.is-longform .story .lede { font-weight: var(--book); }               /* Book Italic dek, 400–897 at 1171 */
+.lede .byline { margin-top: 21px; font-style: normal; }               /* "By ..." in Book, one line under the dek */
+.is-longform .sec h2 { text-transform: none; }                        /* headings as written */
+.nowrap { white-space: nowrap; }
+.sec--wrap { display: flow-root; }
+.side-fig--right { float: right; width: 46.58%; margin: 0 0 21px 7.3%; }    /* Kozmetsky 999–1523 × 2284–2667 */
+.side-fig--left { float: left; width: 39.56%; margin: 4px 3.1% 21px 0; }     /* skyline 398–843 × 3943–4395 */
+.story > .col:has(.side-fig--right) { margin-top: 47px; }             /* heading 2288 */
+.story > .col:has(.side-fig--right) + .col { margin-top: 64px; }      /* Dell photo 2911 */
+.story > .col:has(.side-fig--left) { margin-top: 31px; }              /* heading 3944 */
+.side-fig { position: relative; }
+.side-fig figcaption { position: absolute; right: 12px; bottom: 10px; margin: 0; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+.side-fig--right img { width: 100%; aspect-ratio: 524 / 383; object-fit: cover; }
+.side-fig--left img { width: 100%; aspect-ratio: 445 / 452; object-fit: cover; }
+.story > hr.rule--notes { margin-top: 57px; }                         /* 4712 */
+.story > hr.rule--notes + .col { margin-top: 56px; }                  /* heading cap 4775 */
+.sec--notes p { font-size: 12px; line-height: 14px; overflow-wrap: anywhere; }   /* 4814–5474 */
+.sec--notes p + p { margin-top: 14px; }
+.sec--notes a { text-decoration: none; }
+.sec--notes a:hover { text-decoration: underline; }
 .back { margin-top: 120px !important; }
 .back a { font-weight: var(--reg); text-decoration: none; border-bottom: 1px solid; }
 
@@ -409,4 +431,5 @@ figcaption { margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--s
   .band--text .sec { margin-left: 0; max-width: none; }
   .inline-fig { margin-top: 40px; }
   .wide-fig img { aspect-ratio: 3 / 2; }
+  .side-fig--right, .side-fig--left { float: none; width: auto; margin: 0 0 32px; }
 }
