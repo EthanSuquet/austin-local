@@ -5,19 +5,23 @@ layout: profile
 category: Wendi + Seven
 title: From Stockholm to Barton Hills
 dek: How a football rivalry, a pandemic and two rescue dogs led Wendi and Seven to a new shared hometown
-hero: wendi-seven.jpg
-hero_alt: Wendi and Seven in front of the Escuela Oak Hill mosaic sign
+hero: wendi-seven-kayak.jpg
+hero_alt: Wendi and Seven in kayaks on a lake with their two dogs.
 source: This Side of Austin - Blog Wendi + Seven.psd (Harley, Slack, 2026-11-20). Text verbatim from the PSD; a single line break inside a paragraph is the PSD's own.
 ---
 
 Seven and I met at a Hard Rock Cafe in Stockholm, trash-talking over a football game.
+
 It was Dec. 29, 2019. I was in Sweden on vacation, and a mutual friend brought me to the one spot in town that showed NFL Sunday Ticket for American expats and embassy staff. Seven had lived in Stockholm for 10 years. He was a Dallas kid, and I grew up cheering for Washington. Our teams happened to be playing each other that night, so the NFC East smack talk started before kickoff.
+
 Dallas won 47-16. Seven still brings it up.
 
 He was already planning his move home to Dallas. He arrived at DFW on March 9, 2020. Two days later the world shut down.
+
 So like a lot of “pandemic couples,” we fell for each other over phone calls and Zoom. We didn't see each other in person until the last weekend in June, when Seven flew to visit me in D.C. That weekend it was 90 degrees and the sidewalks were too hot for Lucy, the little white terrier I'd rescued in 2014. Without hesitation, Seven picked her up, tucked her into a backpack and carried her all over the city. She loved him before I did. And he fell head over heels for her, eventually upgrading her name to Lucinda Eleanor Bean.
 
 After a little more than a year of long distance, I sold my rowhouse on Capitol Hill and moved to Texas. We agreed that if I was leaving my hometown behind, he’d do the same, and we’d build a life in a place that was new for both of us, which is what brought us to Austin.
+
 After months of searching and countless rejected bids, a house we had loved and lost came back on the market, and we finally closed on it in October 2021. We scraped the popcorn off the ceilings and replaced the carpets with hardwood before we got to move in at the end of January 2022. We're about to celebrate our five-year Austinversary.
 
 We adopted Baxter once we got to Austin. He came from Addicus' Legacy Dog Rescue. His mother had been pulled from a hoarding situation, and he and his four brothers were born at their foster's home in Georgetown. He was the last one in the litter to be adopted. We drove up, sat in the yard with this fluffy little maniac and let Lucy decide whether he was coming home with us. She agreed, not realizing, I think, what she was in for with a little brother, and we christened him Baxter Benjamin Bub. He's almost 5 now. Lucy is 13 and a half and very much our elder stateswoman.
