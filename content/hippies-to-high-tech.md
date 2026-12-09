@@ -7,7 +7,6 @@ kicker: Austin History & Technology
 title: From Hippies to High-Tech: How Austin Became Silicon Hills
 card_title: From Hippies to High-Tech
 dek: Long before Austin attracted the world's technology giants, it was a laid-back college town where politicians, professors, musicians and entrepreneurs shared an unconventional vision of the future. The transformation that followed was anything but accidental.
-byline: Alex Doles
 # Photos from Harley's PSD (Asana: Article - From Hippies to High-Tech). Only the skyline's source is known
 # (Unsplash); no source found for the Congress Avenue, Kozmetsky or Dell photos (searched 2026-12-01).
 hero: hippies-to-high-tech-1.jpg
