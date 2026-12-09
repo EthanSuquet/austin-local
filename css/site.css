@@ -433,3 +433,17 @@ figcaption { margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--s
   .wide-fig img { aspect-ratio: 3 / 2; }
   .side-fig--right, .side-fig--left { float: none; width: auto; margin: 0 0 32px; }
 }
+
+/* ============================================================ print: scroll-reveal elements start at opacity 0 and never
+   get .is-in when printing, so the body copy vanished on paper. Force them visible; hide the back link (navigation). */
+@media print {
+  .js .reveal,
+  .js .hero-copy,
+  .js .hero-logo {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .back { display: none !important; }
+  .story-hero img, figure img { break-inside: avoid; }
+}
