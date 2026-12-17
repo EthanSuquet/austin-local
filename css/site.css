@@ -447,3 +447,54 @@ figcaption { margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--s
   .back { display: none !important; }
   .story-hero img, figure img { break-inside: avoid; }
 }
+
+/* ============================================================ HOME: TownLake YMCA hero article
+   Harley's "This Side of Austin - Hero Article - Townlake YMCA.psd" (1920 x 3002, Asana 26890, 2026-12-17).
+   Comments give PSD pixel positions. Replaces the Santa-photo feature; no "Meet the Author" (Sarah, 2026-12-17). */
+.feature--townlake .hero-dek, .hero:has(+ main .feature--townlake) .hero-dek { font-style: italic; }
+.hero:has(+ main .feature--townlake) .hero-dek { max-width: 680px; }       /* dek 165–829, two lines */
+.feature--townlake .feature-lede { max-width: 745px; }                     /* lede 400–1137 */
+.feature--townlake a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.feature--townlake .tl-full { margin-top: 58px; }                          /* rule 963, text 1024 */
+.feature--townlake .tl-kathy {                                            /* image 192–781 x 1229–1602, text 813–1527 */
+  --out: min(206px, var(--side) - 24px);            /* image at x 192; text runs 813–~1536 */
+  width: calc(var(--col) + var(--out) + 14px);
+  margin: 15px 0 0 calc(var(--side) - var(--out));
+  display: grid;
+  grid-template-columns: 589fr 32fr 718fr;   /* text a little wider than the PSD's 714 so its line breaks hold */
+  align-items: start;
+}
+.feature--townlake .tl-kathy .feature-img { grid-column: 1; aspect-ratio: 589 / 373; }
+.feature--townlake .tl-kathy .sec { grid-column: 3; padding-top: 0; margin-top: -3px; }
+.feature--townlake .tl-full p, .feature--townlake .tl-kathy p, .feature--townlake .tl-baumert p { line-height: 21.4px; }
+.feature--townlake .tl-water { margin-top: 20px; }                         /* image ends 1602, text 1631 */
+.feature--townlake .tl-sketch {                                           /* sage panel 398–1525 x 1769–2294, sketch 610–1311 */
+  margin-top: 38px;
+  background: var(--sage);
+  aspect-ratio: 1127 / 525;
+  display: grid;
+  place-items: center;
+}
+.feature--townlake .tl-sketch img { width: 62.2%; height: auto; }          /* 701 / 1127 */
+.feature--townlake .tl-baumert {                                          /* text 400–1116, image 1174–1764 x 2346–2738 */
+  --out: min(241px, var(--side) - 24px);
+  width: calc(var(--col) + var(--out));
+  margin: 53px 0 0 var(--side);
+  display: grid;
+  grid-template-columns: 716fr 58fr 590fr;
+  align-items: start;
+}
+.feature--townlake .tl-baumert .sec { grid-column: 1; }
+.feature--townlake .tl-baumert .feature-img { grid-column: 3; aspect-ratio: 590 / 392; margin-top: -1px; }
+.feature--townlake + .categories { margin-top: 150px; }                    /* end of text 2741 -> categories; PSD ends 3002 w/o categories */
+
+@media (max-width: 900px) {
+  .feature--townlake .tl-kathy, .feature--townlake .tl-baumert { display: flex; flex-direction: column; width: var(--col); margin: 40px auto 0; }
+  .feature--townlake .tl-kathy .feature-img, .feature--townlake .tl-baumert .feature-img { width: 100%; margin: 0 0 28px; }
+  .feature--townlake .tl-baumert .feature-img { order: -1; }
+  .feature--townlake .tl-full { margin-top: 40px; }
+  .feature--townlake .tl-sketch { margin-top: 40px; aspect-ratio: auto; padding: 32px 16px; }
+  .feature--townlake .tl-sketch img { width: 100%; }
+  .feature--townlake + .categories { margin-top: 64px; }
+  .hero:has(+ main .feature--townlake) .hero-dek { max-width: none; }
+}
