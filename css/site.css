@@ -498,3 +498,14 @@ figcaption { margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--s
   .feature--townlake + .categories { margin-top: 64px; }
   .hero:has(+ main .feature--townlake) .hero-dek { max-width: none; }
 }
+
+/* TownLake hero dek readability (Ethan, 2026-12-17): faint, soft translucent dark backing behind the dek only; feathered edges, no box. */
+.hero:has(+ main .feature--townlake) .hero-dek { position: relative; isolation: isolate; width: fit-content; }
+.hero:has(+ main .feature--townlake) .hero-dek::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -30px -64px -34px -72px;
+  background: radial-gradient(ellipse closest-side at 50% 50%, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, .34) 45%, rgba(0, 0, 0, .15) 72%, rgba(0, 0, 0, 0) 100%);
+}
